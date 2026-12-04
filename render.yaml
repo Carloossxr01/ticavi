@@ -1,0 +1,13 @@
+# Despliegue en Render (https://render.com) - plan de pago basico con disco persistente
+# para que NO se pierdan los datos ni los QR al reiniciar.
+# (Para probar gratis, borra las 4 lineas de "disk" y cambia  plan: starter  por  plan: free.
+#  Gratis los datos se reinician y el servidor "se duerme" tras unos minutos sin uso.)
+services:
+  - type: web
+    name: ticavi
+    runtime: docker
+    plan: starter
+    disk:
+      name: datos
+      mountPath: /datos
+      sizeGB: 1
