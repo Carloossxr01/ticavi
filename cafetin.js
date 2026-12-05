@@ -32,7 +32,7 @@ async function vistaLogin() {
     el('label', { class: 'campo' }, 'Tu cafetín'), sel, el('label', { class: 'campo' }, 'PIN'), pin,
     el('button', { class: 'btn block', style: 'margin-top:16px', onclick: entrar }, 'Entrar'),
     el('button', { class: 'btn verde block', style: 'margin-top:10px;font-size:14px;padding:10px', onclick: vistaRegistro }, '＋ Registrar nuevo cafetín'),
-    el('p', { class: 'centrado ayuda', style: 'margin-top:16px' }, el('a', { href: '/' }, 'Soy alumno →'))));
+    el('p', { class: 'centrado ayuda', style: 'margin-top:16px' }, el('a', { href: '/alumno' }, 'Soy alumno →'))));
 }
 
 async function iniciar() {

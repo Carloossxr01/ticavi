@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "/alumno",
   "name": "TICAVI · Almuerzos UA",
   "short_name": "TICAVI",
   "description": "Reserva, recoge y disfruta tu almuerzo",
   "lang": "es",
-  "start_url": "/",
+  "start_url": "/alumno",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

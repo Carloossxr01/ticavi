@@ -754,7 +754,8 @@ POST += [(r"^/api/cafetin/plato$", r_plato, True), (r"^/api/cafetin/plato/quitar
 TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8",
          ".webmanifest": "application/manifest+json", ".png": "image/png", ".jpg": "image/jpeg",
-         ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon"}
+         ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+         ".apk": "application/vnd.android.package-archive"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -813,7 +814,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.despachar(GET, {}, parse_qs(url.query))
         if url.path.startswith("/qr/"):
             return self.servir_archivo(CARPETA_QR, unquote(url.path[4:]), solo=r"[a-z0-9_]+\.(png|jpg|gif|webp)")
-        nombre = {"/": "index.html", "/cafetin": "cafetin.html"}.get(url.path, unquote(url.path).lstrip("/"))
+        nombre = {"/": "inicio.html", "/alumno": "index.html", "/cafetin": "cafetin.html"}.get(url.path, unquote(url.path).lstrip("/"))
         return self.servir_archivo(CARPETA_WEB, nombre)
 
     do_HEAD = do_GET

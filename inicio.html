@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF6A13">
+<title>TICAVI · ¿Quién está entrando?</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#FFF0E6;color:#333;
+       display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+  .caja{width:100%;max-width:420px;text-align:center}
+  .caja img{width:min(300px,80%);height:auto}
+  h1{font-size:22px;margin:18px 0 22px}
+  a.op{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:20px 16px;margin-top:14px;
+       border-radius:16px;font-size:20px;font-weight:800;color:#fff;text-decoration:none;
+       box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .08s}
+  a.op:active{transform:scale(.98)}
+  a.alumno{background:#FF6A13}
+  a.cafetin{background:#4E342E}
+  a.op span{font-size:26px}
+  p{color:#6B6B6B;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="caja">
+  <img src="/logo.png" alt="TICAVI">
+  <h1>¿Quién está entrando?</h1>
+  <a class="op alumno" href="/alumno"><span>🎓</span> Soy alumno</a>
+  <a class="op cafetin" href="/cafetin"><span>🍽️</span> Soy cafetín</a>
+  <p>Reserva, recoge y disfruta</p>
+</main>
+</body>
+</html>

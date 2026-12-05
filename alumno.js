@@ -338,7 +338,19 @@ async function vistaAyuda() {
     el('div', { class: 'card' }, el('h3', {}, 'Instalar como aplicación'),
       el('p', { class: 'sub', style: 'font-size:14px' }, 'Tendrás el ícono de TICAVI en tu pantalla de inicio y se abrirá a pantalla completa, como una app más.'),
       el('button', { class: 'btn acento', style: 'margin-top:6px', onclick: instalarApp }, '📲 Instalar TICAVI'),
+      descargarApk(),
       el('p', { class: 'ayuda' }, 'Si no aparece la opción, en Chrome toca el menú ⋮ y elige «Instalar app» o «Agregar a la pantalla de inicio».')));
+}
+
+/* Botón "Descargar app Android (APK)": solo aparece si existe /ticavi.apk en el servidor
+   y no se muestra dentro de la propia app. */
+function descargarApk() {
+  const enApp = /; wv\)/.test(navigator.userAgent) || matchMedia('(display-mode: standalone)').matches;
+  const caja = el('div', { style: 'display:none;margin-top:10px' },
+    el('a', { class: 'btn', href: '/ticavi.apk', download: 'TICAVI.apk' }, '⬇️ Descargar app Android (APK)'),
+    el('p', { class: 'ayuda' }, 'Al abrir el archivo descargado, Android puede pedirte permitir «instalar apps desconocidas» para tu navegador.'));
+  if (!enApp) fetch('/ticavi.apk', { method: 'HEAD' }).then(r => { if (r.ok) caja.style.display = ''; }).catch(() => {});
+  return caja;
 }
 
 render();
