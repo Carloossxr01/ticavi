@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF6A13">
 <title>TICAVI · ¿Quién está entrando?</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <style>
@@ -23,6 +24,8 @@
   a.cafetin{background:#4E342E}
   a.op span{font-size:26px}
   p{color:#6B6B6B;font-size:13px;margin-top:22px}
+  #inst{display:none;margin:20px auto 0;border:2px solid #C24E00;background:#fff;color:#C24E00;border-radius:12px;
+        padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -31,7 +34,23 @@
   <h1>¿Quién está entrando?</h1>
   <a class="op alumno" href="/alumno"><span>🎓</span> Soy alumno</a>
   <a class="op cafetin" href="/cafetin"><span>🍽️</span> Soy cafetín</a>
+  <button id="inst" type="button">📲 Instalar TICAVI en mi celular</button>
   <p>Reserva, recoge y disfruta</p>
 </main>
+<script>
+  // Permite instalar la app desde esta pantalla (Chrome en Android)
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+  var prompt_ = null, btn = document.getElementById('inst');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); prompt_ = e;
+    if (!window.matchMedia('(display-mode: standalone)').matches) btn.style.display = 'block';
+  });
+  window.addEventListener('appinstalled', function () { btn.style.display = 'none'; });
+  btn.addEventListener('click', function () {
+    if (!prompt_) return;
+    prompt_.prompt();
+    prompt_.userChoice.then(function () { prompt_ = null; btn.style.display = 'none'; });
+  });
+</script>
 </body>
 </html>
